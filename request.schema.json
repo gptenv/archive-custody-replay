@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "holdings": {
+      "maxItems": 200,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "custodian": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "item",
+          "custodian"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "entries": {
+      "maxItems": 400,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "const": "offer"
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "item": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "action",
+              "event",
+              "item",
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "const": "accept"
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "offer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "action",
+              "event",
+              "offer",
+              "by"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "const": "cancel"
+              },
+              "event": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "offer": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "by": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "action",
+              "event",
+              "offer",
+              "by"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "holdings",
+    "entries"
+  ],
+  "additionalProperties": false
+}

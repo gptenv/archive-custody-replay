@@ -1,0 +1,67 @@
+{
+  "request": {
+    "holdings": [
+      {
+        "item": "folio",
+        "custodian": "archive"
+      }
+    ],
+    "entries": [
+      {
+        "action": "offer",
+        "event": "T1",
+        "item": "folio",
+        "from": "archive",
+        "to": "studio"
+      },
+      {
+        "action": "accept",
+        "event": "T2",
+        "offer": "T1",
+        "by": "photo"
+      },
+      {
+        "action": "accept",
+        "event": "T3",
+        "offer": "T1",
+        "by": "studio"
+      },
+      {
+        "action": "offer",
+        "event": "T4",
+        "item": "folio",
+        "from": "studio",
+        "to": "vault"
+      }
+    ]
+  },
+  "result": {
+    "holdings": [
+      {
+        "item": "folio",
+        "custodian": "studio"
+      }
+    ],
+    "accepted": [
+      {
+        "offer": "T1",
+        "acknowledgment": "T3"
+      }
+    ],
+    "pending": [
+      {
+        "offer": "T4",
+        "item": "folio",
+        "from": "studio",
+        "to": "vault"
+      }
+    ],
+    "issues": [
+      {
+        "event": "T2",
+        "reason": "unexpected_actor",
+        "expected_actor": "studio"
+      }
+    ]
+  }
+}
